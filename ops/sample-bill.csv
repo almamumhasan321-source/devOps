@@ -1,0 +1,7 @@
+service,team,eur
+web servers,rota,2150
+database,rota,1840
+old staging server,,1310
+log storage,platform,920
+unattached disks,,540
+ai rota suggestions,data,1480

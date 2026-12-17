@@ -1,0 +1,8 @@
+groups:
+  - name: rota
+    rules:
+      - alert: RotaDown
+        expr: up{job="rota"} == 0
+        for: 1m
+        labels: { severity: page }
+        annotations: { runbook: "README.md" }
