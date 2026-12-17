@@ -1,0 +1,23 @@
+services:
+  rota:
+    build: .
+    image: shiftnest-rota:${TAG:-dev}
+    ports: ["3000:3000"]
+    read_only: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits: { cpus: "0.50", memory: 128M }
+    labels: { team: "rota", cost-centre: "product" }
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    ports: ["9090:9090"]
+    volumes: ["./ops:/etc/prometheus:ro"]
+    depends_on:
+      rota: { condition: service_healthy }
+    labels: { team: "platform", cost-centre: "operations" }
